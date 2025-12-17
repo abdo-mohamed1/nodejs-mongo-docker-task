@@ -1,0 +1,8 @@
+<% layout('../layout') -%>
+<h1>Register</h1>
+<form method="post" action="/auth/register">
+  <label>Username <input name="username" required></label><br>
+  <label>Password <input name="password" type="password" required></label><br>
+  <button type="submit">Register</button>
+</form>
+<p>Already have account? <a href="/auth/login">Login</a></p>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title><%= typeof title !== 'undefined' ? title + ' | ProductsApp' : 'ProductsApp' %></title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/">Home</a> |
+      <% if (currentUser) { %>
+        <a href="/products">Products</a> |
+        <form style="display:inline" method="post" action="/auth/logout">
+          <button type="submit">Logout (<%= currentUser.username %>)</button>
+        </form>
+      <% } else { %>
+        <a href="/auth/login">Login</a> |
+        <a href="/auth/register">Register</a>
+      <% } %>
+    </nav>
+  </header>
+
+  <main>
+    <% if (messages && messages.error) { %>
+      <div style="color:darkred;">
+        <% messages.error.forEach(function(msg){ %><div><%= msg %></div><% }) %>
+      </div>
+    <% } %>
+    <% if (messages && messages.success) { %>
+      <div style="color:green;">
+        <% messages.success.forEach(function(msg){ %><div><%= msg %></div><% }) %>
+      </div>
+    <% } %>
+
+    <%- body %>
+  </main>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<% layout('layout') -%>
+<h1>Welcome to ProductsApp</h1>
+<p>This demo implements CRUD for products, search with MongoDB index, and user authentication.</p>
+<% if (!currentUser) { %>
+  <p><a href="/auth/register">Register</a> or <a href="/auth/login">Log in</a> to manage products.</p>
+<% } else { %>
+  <p><a href="/products">Manage Products</a></p>
+<% } %>

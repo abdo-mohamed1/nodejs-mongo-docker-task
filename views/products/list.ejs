@@ -1,0 +1,37 @@
+<% layout('../layout') -%>
+<h1>Products</h1>
+<p><a href="/products/new">Create New Product</a></p>
+
+<form method="get" action="/products">
+  <input type="text" name="q" placeholder="Search by name" value="<%= q %>">
+  <button type="submit">Search</button>
+</form>
+
+<table>
+  <thead>
+    <tr><th>Name</th><th>Price</th><th>In Stock</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    <% products.forEach(function(p) { %>
+      <tr>
+        <td><a href="/products/<%= p._id %>"><%= p.name %></a></td>
+        <td><%= p.price %></td>
+        <td><%= p.inStock ? 'Yes' : 'No' %></td>
+        <td>
+          <a href="/products/<%= p._id %>/edit">Edit</a>
+          <form method="post" action="/products/<%= p._id %>?_method=DELETE" style="display:inline" onsubmit="return confirm('Delete this product?');">
+            <button type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<% if (pages > 1) { %>
+  <nav>
+    <% for (let i=1;i<=pages;i++) { %>
+      <a href="/products?page=<%= i %><%= q ? '&q=' + encodeURIComponent(q) : '' %>"><%= i %></a>
+    <% } %>
+  </nav>
+<% } %>
